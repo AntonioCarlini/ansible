@@ -1,0 +1,9 @@
+-r requirements.txt
+
+# Molecule and its Docker driver
+molecule
+molecule-plugins[docker]
+
+# Python-based verification
+pytest
+pytest-testinfra
