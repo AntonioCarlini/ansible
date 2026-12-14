@@ -49,3 +49,8 @@ This table lists the available roles and the platforms on which they have been t
 | [vpn_station](vpn_station.README.md)                         |    Playbook    |     -    |   -   |      -     |      -     |    -   |    -   |    -   |    -   |    -   |    -   |    -   |
 | [webserver](roles/webserver/README.md)                       |      Role      |     Y    |       |      Y     |      Y     |    Y   |    Y   |    Y   |    Y   |    Y   |    Y   |    Y   |
 | [work_station](work_station.README.md)                       |    Playbook    |     -    |   -   |      -     |      -     |    -   |    -   |    -   |    -   |    -   |    -   |    -   |
+
+
+## Testing
+
+Some roles include automated tests using [Molecule](https://ansible.readthedocs.io/projects/molecule/). See [Testing](docs/testing.md) for instructions on setting up the test environment and running tests.
