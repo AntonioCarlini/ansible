@@ -2,7 +2,7 @@
 This repository holds a number of ansible scripts that I've found useful for configuring various systems.
 
 
-### Preparation
+## Preparation
 
 The scrips assume that there is a specific user (`ansibleadmin`) available on the host that is to be managed and that the local user running the script can log in over SSH as that user without entering a password. The `prepare_ansible_target` script is used to create this environment on the host to be managed. When this script is used, you have to specify an account with sudo capability on the managed host. To run  this script against a host with IP address **HOST-IP** that has a sudo-capable account **USER**, do this:
 
@@ -10,8 +10,34 @@ The scrips assume that there is a specific user (`ansibleadmin`) available on th
 
 Note that the **HOST-IP** *must* be followed by a comma.
 
+## Installing a role or playbook
 
-### Available Roles and Playbooks
+Run `ansible-playbook` from the repository directory, specifying the playbook that applies the role or performs the required configuration.
+
+### Remote host
+
+To run a playbook against a remote host, specify the host as an inline inventory, along with the SSH user:
+
+```bash
+ansible-playbook -i HOST-IP, -u USER PLAYBOOK.yml --ask-pass --ask-become-pass
+```
+
+The trailing comma after `HOST-IP` is intentional. It tells Ansible that the inventory contains a single host rather than naming an inventory file.
+
+Ansible prompts for the SSH password and the privilege-escalation (sudo) password.
+
+### Localhost
+
+To run a playbook against the machine on which the repository is checked out, use a local connection:
+
+```bash
+ansible-playbook -i localhost, -c local PLAYBOOK.yml --ask-become-pass
+```
+
+This runs Ansible directly on the local machine without connecting over SSH. Ansible prompts for the privilege-escalation password.
+
+
+## Available Roles and Playbooks
 
 This table lists the available roles and the platforms on which they have been tested.
 
